@@ -1,0 +1,22 @@
+<div class="product-card">
+
+    <a href="/detail/<%= product.id_produk %>">
+        <img
+            src="/upload/<%= product.gambar %>"
+            alt="<%= product.nama_produk %>">
+
+        <h3>
+            <%= product.nama_produk %>
+        </h3>
+
+        <p>
+            Rp <%= Number(product.harga).toLocaleString("id-ID") %>
+        </p>
+
+        <span class="detail-link">
+            View Detail →
+        </span>
+
+    </a>
+
+</div>

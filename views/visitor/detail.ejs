@@ -1,0 +1,103 @@
+<%- include("../partials/header") %>
+
+<%- include("../partials/navbar") %>
+
+<% if (!product) { %>
+
+<div class="container">
+
+    <h2 style="margin:100px 0;text-align:center;">
+
+        Produk tidak ditemukan.
+
+    </h2>
+
+</div>
+
+<% } else { %>
+
+<section class="detail">
+
+    <div class="container">
+
+        <a
+            href="/catalog"
+            class="back-btn">
+
+            ← Back to Catalog
+
+        </a>
+
+        <div class="detail-layout">
+
+            <!-- IMAGE -->
+            <div class="detail-image">
+
+                <img
+                    src="/upload/<%= product.gambar %>"
+                    alt="<%= product.nama_produk %>">
+
+            </div>
+
+            <!-- INFO -->
+            <div class="detail-info">
+
+                <h1>
+
+                    <%= product.nama_produk %>
+
+                </h1>
+
+                <h2>
+
+                    Rp <%= Number(product.harga).toLocaleString("id-ID") %>
+
+                </h2>
+
+                <div class="info-item">
+
+                    <strong>Volume</strong>
+
+                    <p>
+
+                        <%= product.volume %>
+
+                    </p>
+
+                </div>
+
+                <div class="info-item">
+
+                    <strong>Availability</strong>
+
+                    <p>
+
+                        <%= product.stok > 0 ? "Ready Stock" : "Out of Stock" %>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="detail-description">
+
+            <h3>Description</h3>
+
+            <p>
+
+                <%= product.deskripsi %>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<% } %>
+
+<%- include("../partials/footer") %>

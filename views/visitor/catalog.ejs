@@ -1,0 +1,140 @@
+<%- include("../partials/header") %>
+
+<%- include("../partials/navbar") %>
+
+<section class="catalog">
+
+    <div class="container">
+
+        <h1 class="catalog-title">
+
+            CATALOG
+
+        </h1>
+
+        <div class="catalog-layout">
+
+            <!-- Sidebar -->
+            <aside class="catalog-sidebar">
+
+                <h2>FILTER</h2>
+
+                <form
+                    id="filterForm"
+                    action="/catalog"
+                    method="GET">
+
+                    <input
+                        type="hidden"
+                        name="search"
+                        value="<%= search %>">
+
+                    <!-- Maximum Price -->
+                    <div class="filter-group">
+
+                        <h3>Maximum Price</h3>
+
+                        <input
+                            type="range"
+                            id="priceRange"
+                            name="price"
+                            min="0"
+                            max="1000000"
+                            step="10000"
+                            value="<%= price %>">
+
+                        <p class="price-text">
+
+                            Rp
+
+                            <span id="priceValue">
+
+                                <%= Number(price).toLocaleString("id-ID") %>
+
+                            </span>
+
+                        </p>
+
+                    </div>
+
+                    <!-- Status -->
+                    <div class="filter-group">
+
+                        <h3>Availability</h3>
+
+                        <label>
+
+                            <input
+                                type="radio"
+                                name="status"
+                                value=""
+                                <%= status === "" ? "checked" : "" %>>
+
+                            All Product
+
+                        </label>
+
+                        <label>
+
+                            <input
+                                type="radio"
+                                name="status"
+                                value="ready"
+                                <%= status === "ready" ? "checked" : "" %>>
+
+                            Ready Stock
+
+                        </label>
+
+                        <label>
+
+                            <input
+                                type="radio"
+                                name="status"
+                                value="out"
+                                <%= status === "out" ? "checked" : "" %>>
+
+                            Out Of Stock
+
+                        </label>
+
+                    </div>
+
+                </form>
+
+            </aside>
+
+            <!-- Product -->
+            <div class="catalog-content">
+
+                <div class="catalog-grid">
+
+                    <% if(products.length > 0){ %>
+
+                        <% products.forEach(product => { %>
+
+                            <%- include("../partials/product_card",{ product }) %>
+
+                        <% }) %>
+
+                    <% }else{ %>
+
+                        <div class="empty-product">
+
+                            Produk tidak ditemukan.
+
+                        </div>
+
+                    <% } %>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<%- include("../partials/footer") %>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard Admin</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/admin.css">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <div class="dashboard-header">
+
+        <h1>Dashboard Admin</h1>
+
+        <a
+            href="/admin/logout"
+            class="logout-btn"
+            onclick="return confirm('Apakah Anda yakin ingin logout?\n\nAnda harus login kembali untuk mengakses dashboard admin.');">
+
+            Logout
+
+        </a>
+
+    </div>
+
+    <a
+        href="/admin/add-product"
+        class="add-btn">
+
+        + Tambah Produk
+
+    </a>
+
+    <table class="product-table">
+
+        <thead>
+
+            <tr>
+
+                <th>Gambar</th>
+
+                <th>Nama</th>
+
+                <th>Harga</th>
+
+                <th>Stok</th>
+
+                <th>Status</th>
+
+                <th>Tanggal Ditambahkan</th>
+
+                <th>Aksi</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <% products.forEach(product => { %>
+
+                <tr>
+
+                    <td>
+
+                        <img
+                            src="/upload/<%= product.gambar %>"
+                            class="product-image">
+
+                    </td>
+
+                    <td>
+
+                        <%= product.nama_produk %>
+
+                    </td>
+
+                    <td>
+
+                        Rp <%= Number(product.harga).toLocaleString("id-ID") %>
+
+                    </td>
+
+                    <td>
+
+                        <%= product.stok %>
+
+                    </td>
+
+                    <td>
+
+                        <%= product.stok > 0 ? "Ready" : "Out of Stock" %>
+
+                    </td>
+
+                    <td>
+
+                        <%= new Date(product.created_at).toLocaleDateString("id-ID", {
+
+                            day: "2-digit",
+                            month: "short",
+                            year: "numeric"
+
+                        }) %>
+
+                    </td>
+
+                    <td>
+
+                        <a
+                            href="/admin/edit-product/<%= product.id_produk %>"
+                            class="action-btn edit-btn">
+
+                            Edit
+
+                        </a>
+
+                        <a
+                            href="/admin/delete-product/<%= product.id_produk %>"
+                            class="action-btn delete-btn"
+                            onclick="return confirm('Apakah Anda yakin ingin menghapus produk ini?\n\nData dan gambar produk akan terhapus permanen.');">
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            <% }) %>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+
+</html>

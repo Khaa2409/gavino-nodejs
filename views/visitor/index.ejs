@@ -1,0 +1,55 @@
+<%- include("../partials/header") %>
+
+<%- include("../partials/navbar") %>
+
+<section class="hero">
+    <div class="hero-banner">
+        <div class="hero-button">
+            <a href="/catalog">
+                GO TO COLLECTION
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="about-us">
+    <div class="about-content">
+
+        <h2>About Gavino</h2>
+
+        <p>
+            Gavino adalah toko parfum yang menghadirkan berbagai pilihan parfum berkualitas
+            untuk pria maupun wanita. Kami percaya bahwa setiap aroma memiliki karakter unik
+            yang mampu mencerminkan kepribadian setiap individu.
+        </p>
+
+        <p>
+            Dengan koleksi parfum dari berbagai merek ternama, Gavino berkomitmen memberikan
+            pengalaman berbelanja yang mudah, nyaman, dan terpercaya. Temukan aroma favoritmu
+            dan jadikan setiap momen lebih berkesan bersama Gavino.
+        </p>
+
+    </div>
+</section>
+
+<section class="new-arrival">
+
+    <h2>New Arrivals</h2>
+
+    <div class="product-list">
+
+        <% if (typeof products !== "undefined") { %>
+
+            <% products.forEach(product => { %>
+
+                <%- include("../partials/product_card", { product }) %>
+
+            <% }) %>
+
+        <% } %>
+
+    </div>
+
+</section>
+
+<%- include("../partials/footer") %>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Login Admin</title>
+
+    <link
+        rel="stylesheet"
+        href="/css/admin.css">
+
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="login-logo">
+        GAVINO
+    </div>
+
+    <div class="login-subtitle">
+        Admin Dashboard Login
+    </div>
+
+    <% if (typeof error !== "undefined") { %>
+
+        <div class="login-error">
+
+            <%= error %>
+
+        </div>
+
+    <% } %>
+
+    <form
+        action="/admin/login"
+        method="POST"
+        class="login-form">
+
+        <div>
+
+            <label>Username</label>
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Masukkan username"
+                required>
+
+        </div>
+
+        <div>
+
+            <label>Password</label>
+
+            <div class="password-wrapper">
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Masukkan password"
+                    required>
+
+                <span
+                    id="togglePassword"
+                    class="toggle-password">
+
+                    Lihat
+
+                </span>
+
+            </div>
+
+        </div>
+
+        <button
+            type="submit"
+            class="login-btn">
+
+            LOGIN
+
+        </button>
+
+    </form>
+
+</div>
+
+<script src="/js/admin.js"></script>
+
+</body>
+
+</html>
